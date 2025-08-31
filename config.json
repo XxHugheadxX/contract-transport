@@ -1,0 +1,72 @@
+{
+  "contract": {
+    "id": "CAVEUW56FPSLPRU4MQXV2JLK5UKEH2H2IZBEKPJFWSCWFWID6565SIY2",
+    "name": "Transport Contract",
+    "network": "testnet",
+    "status": "deployed",
+    "explorer_url": "https://stellar.expert/explorer/testnet/contract/CAVEUW56FPSLPRU4MQXV2JLK5UKEH2H2IZBEKPJFWSCWFWID6565SIY2"
+  },
+  "accounts": {
+    "admin": {
+      "alias": "admin-account",
+      "address": "GBGM23CZ7QJWQNX7KGDDVWU7EZEQRPRG6DEN7IZUYBA3ZMNH6K2EHJ7A",
+      "role": "administrator"
+    },
+    "test": {
+      "alias": "test-account",
+      "address": "GCL7UJ5B2W5AP5VUSAQQWT7EKSAU7KC5MXESHFPWYZABHH3NC4YDO232",
+      "role": "test_user"
+    },
+    "payment_token": {
+      "alias": "payment-token",
+      "address": "GBVWL3FSRSTL2RB74QJ7MJ7MKV4GUHJU7YJ6OFWECXL4FHJP5Y5ZDZTI",
+      "role": "payment_token_address"
+    },
+    "nft_contract": {
+      "alias": "nft-contract",
+      "address": "GBBBKGCDBXDJWVLNJNQYIIDU3CBIGHKZ6J6VMGYHBVXVLDNHLV57GNWZ",
+      "role": "nft_contract_address"
+    }
+  },
+  "configuration": {
+    "reward_config": {
+      "viajes_required": 5,
+      "active": true
+    },
+    "admin_address": "GBGM23CZ7QJWQNX7KGDDVWU7EZEQRPRG6DEN7IZUYBA3ZMNH6K2EHJ7A",
+    "payment_token_address": "GBVWL3FSRSTL2RB74QJ7MJ7MKV4GUHJU7YJ6OFWECXL4FHJP5Y5ZDZTI",
+    "nft_contract_address": "GBBBKGCDBXDJWVLNJNQYIIDU3CBIGHKZ6J6VMGYHBVXVLDNHLV57GNWZ"
+  },
+  "functions": {
+    "admin": [
+      "initialize",
+      "get_admin",
+      "update_reward_config"
+    ],
+    "chofer": [
+      "registrar_chofer",
+      "get_chofer_wallet"
+    ],
+    "payment": [
+      "pagar_viaje",
+      "get_viajes_pasajero"
+    ],
+    "rewards": [
+      "get_reward_config",
+      "mint_reward_nft"
+    ]
+  },
+  "deployment": {
+    "date": "2024",
+    "wasm_file": "target/wasm32-unknown-unknown/release/transport.wasm",
+    "compiler": "rustc",
+    "target": "wasm32-unknown-unknown",
+    "soroban_version": "23.0.1"
+  },
+  "usage_examples": {
+    "get_reward_config": "soroban contract invoke --id CAVEUW56FPSLPRU4MQXV2JLK5UKEH2H2IZBEKPJFWSCWFWID6565SIY2 --source-account admin-account --network testnet -- get-reward-config",
+    "get_admin": "soroban contract invoke --id CAVEUW56FPSLPRU4MQXV2JLK5UKEH2H2IZBEKPJFWSCWFWID6565SIY2 --source-account admin-account --network testnet -- get-admin",
+    "registrar_chofer": "soroban contract invoke --id CAVEUW56FPSLPRU4MQXV2JLK5UKEH2H2IZBEKPJFWSCWFWID6565SIY2 --source-account test-account --network testnet --send=yes -- registrar-chofer --chofer-id \"chofer001\" --wallet-chofer test-account"
+  }
+}
+

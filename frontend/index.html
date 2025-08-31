@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="dApp de transporte descentralizado con Stellar y Freighter" />
+    <meta name="keywords" content="transporte, stellar, blockchain, freighter, dapp" />
+    <meta name="author" content="Transport dApp" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://transport-dapp.com/" />
+    <meta property="og:title" content="Transport dApp - Sistema de transporte descentralizado" />
+    <meta property="og:description" content="Sistema de transporte descentralizado con pagos en Stellar usando Freighter" />
+    <meta property="og:image" content="https://transport-dapp.com/og-image.jpg" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://transport-dapp.com/" />
+    <meta property="twitter:title" content="Transport dApp - Sistema de transporte descentralizado" />
+    <meta property="twitter:description" content="Sistema de transporte descentralizado con pagos en Stellar usando Freighter" />
+    <meta property="twitter:image" content="https://transport-dapp.com/og-image.jpg" />
+    
+    <title>Transport dApp - Sistema de transporte descentralizado</title>
+    
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Theme color -->
+    <meta name="theme-color" content="#0ea5e9" />
+    
+    <!-- Manifest for PWA -->
+    <link rel="manifest" href="/manifest.json" />
+    
+    <!-- Apple touch icons -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    
+    <!-- Freighter detection script -->
+    <script>
+      // Detectar si Freighter está disponible
+      window.addEventListener('load', function() {
+        if (typeof window.freighterApi !== 'undefined') {
+          console.log('✅ Freighter detectado');
+          document.documentElement.classList.add('freighter-available');
+        } else {
+          console.log('❌ Freighter no detectado');
+          document.documentElement.classList.add('freighter-unavailable');
+        }
+      });
+      
+      // Escuchar cambios en la disponibilidad de Freighter
+      window.addEventListener('message', function(event) {
+        if (event.source !== window) return;
+        
+        if (event.data.type === 'FREIGHTER_EXTENSION_LOADED') {
+          console.log('✅ Freighter cargado dinámicamente');
+          document.documentElement.classList.add('freighter-available');
+          document.documentElement.classList.remove('freighter-unavailable');
+        }
+      });
+    </script>
+    
+    <!-- Loading indicator -->
+    <style>
+      #loading {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: opacity 0.3s ease-out;
+      }
+      
+      #loading.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      
+      .loading-spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid #e0f2fe;
+        border-top: 4px solid #0ea5e9;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      .loading-text {
+        margin-top: 20px;
+        color: #0ea5e9;
+        font-family: 'Inter', sans-serif;
+        font-weight: 500;
+      }
+    </style>
+    
+    <div id="loading">
+      <div class="text-center">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Cargando Transport dApp...</div>
+      </div>
+    </div>
+    
+    <script>
+      // Ocultar loading cuando la app esté lista
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          const loading = document.getElementById('loading');
+          if (loading) {
+            loading.classList.add('hidden');
+            setTimeout(function() {
+              loading.remove();
+            }, 300);
+          }
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>

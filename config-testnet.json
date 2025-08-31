@@ -1,0 +1,66 @@
+{
+  "network": "testnet",
+  "contracts": {
+    "transport": {
+      "name": "Transport Contract",
+      "description": "Sistema de transporte con pagos y recompensas NFT",
+      "functions": {
+        "initialize": {
+          "description": "Inicializa el contrato con admin, token de pago y configuración",
+          "params": {
+            "admin": "Address del administrador",
+            "payment_token": "Address del token de pago",
+            "nft_contract": "Address del contrato NFT",
+            "viajes_for_reward": "Número de viajes para obtener recompensa"
+          }
+        },
+        "registrar_chofer": {
+          "description": "Registra un chofer con su ID y wallet",
+          "params": {
+            "chofer_id": "ID único del chofer",
+            "wallet_chofer": "Address de la wallet del chofer"
+          }
+        },
+        "pagar_viaje": {
+          "description": "Procesa el pago de un viaje del pasajero al chofer",
+          "params": {
+            "pasajero": "Address del pasajero",
+            "chofer_id": "ID del chofer",
+            "monto": "Monto del pago en tokens"
+          }
+        },
+        "get_viajes_pasajero": {
+          "description": "Obtiene el número total de viajes de un pasajero",
+          "params": {
+            "pasajero": "Address del pasajero"
+          }
+        },
+        "get_reward_config": {
+          "description": "Obtiene la configuración de recompensas",
+          "params": {}
+        },
+        "update_reward_config": {
+          "description": "Actualiza la configuración de recompensas (solo admin)",
+          "params": {
+            "new_viajes_required": "Nuevo número de viajes requeridos",
+            "active": "Si el sistema de recompensas está activo"
+          }
+        }
+      }
+    }
+  },
+  "testnet_info": {
+    "rpc_url": "https://soroban-testnet.stellar.org",
+    "network_passphrase": "Test SDF Network ; September 2015",
+    "faucet_url": "https://laboratory.stellar.org/#account-creator?network=testnet",
+    "explorer": "https://testnet.steexp.com"
+  },
+  "deployment_steps": [
+    "1. Instalar Soroban CLI: .\\install-soroban.ps1",
+    "2. Obtener fondos de testnet desde el faucet",
+    "3. Generar claves secretas para admin, pasajero y chofer",
+    "4. Ejecutar despliegue: .\\deploy-testnet.ps1 -AdminSecret 'SECRET_KEY' -PassengerSecret 'SECRET_KEY' -DriverSecret 'SECRET_KEY'",
+    "5. Ejecutar pruebas: .\\test-contract.ps1"
+  ]
+}
+
